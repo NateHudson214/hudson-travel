@@ -83,6 +83,8 @@ from .openai_client import (
     propose_hotel_query_openai,
 )
 from .skills.routes import router as skills_router
+from .market.routes import router as market_router
+from .market.service import MarketFeedService
 
 
 BACKEND_DIRECTORY = Path(__file__).resolve().parent.parent
@@ -93,11 +95,23 @@ DEFAULT_DATABASE_PATH = BACKEND_DIRECTORY / "instance" / "hudson_travel.sqlite3"
 @asynccontextmanager
 async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     initialize_database(Path(application.state.database_path), DATA_DIRECTORY)
-    yield
+    service = application.state.market_service_factory(application)
+    application.state.market_service = service
+    try:
+        await service.start()
+        yield
+    finally:
+        await service.close()
+        application.state.market_service = None
 
 
 app = FastAPI(title="Hudson Travel API", lifespan=lifespan)
 app.state.database_path = DEFAULT_DATABASE_PATH
+app.state.market_database_path = BACKEND_DIRECTORY / "instance" / "market.sqlite3"
+app.state.market_service_factory = lambda application: MarketFeedService(
+    Path(application.state.market_database_path))
+app.state.market_service = None
+app.include_router(market_router)
 app.state.skills_database_path = BACKEND_DIRECTORY / "instance" / "skills_prototype.sqlite3"
 app.state.skills_now_provider = lambda: datetime.now(timezone.utc)
 app.state.skills_live_enabled_provider = skills_live_enabled

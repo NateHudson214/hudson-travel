@@ -1,5 +1,30 @@
 # AI-use disclosure
 
+## Assignment 4.1 continuation November 2026
+
+Codex assisted with inspection, the market observation/storage contract, Yahoo
+adapter, WebSocket lifecycle, Vue client and charts, tests, controlled browser
+verification and documentation. Steps 2–6 implementation and their limits are
+recorded in the corresponding `docs/assignment4-*.md` guides. Step 6 added the
+reviewed exact Lightweight Charts 5.3.0/fancy-canvas 2.1.0 dependencies.
+
+Step 7 added explicit verification/demo tools and tests, reviewed the supplied
+requirements, ran the full regression/lint/build checks, and used browser control
+against clearly labeled synthetic market responses and temporary SQLite storage.
+One separately authorized actual Yahoo request succeeded on November 12 at
+9:36 PM America/New_York (UTC evidence date November 13); no retry occurred.
+It retrieved 391 observations and verified reopening/replay before temporary
+storage cleanup. This is not evidence of multiple live market-hours updates.
+No app model provider, sub-agent, image generator or crisis service was used.
+Step 7 installed no dependencies and made no commit, publication or submission.
+
+Exact drafting-model variant, reasoning setting and desktop app version were not
+independently verified for this milestone; earlier student-reported Assignment 3
+labels are not asserted as current runtime identification. The student supplied
+the requirements and step boundaries; Codex authored implementation/tests and
+curated evidence. Test results are assistant-observed, not student peer-testing
+or instructor acceptance. See [Step 7 requirements and limits](docs/assignment4-final-review.md).
+
 ## Assignment 3 Part 2 continuation — October 21, 2026
 
 Codex reviewed the approved design and implemented the first isolated timing

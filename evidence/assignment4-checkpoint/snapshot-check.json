@@ -1,0 +1,9 @@
+{
+  "base_head": "7b928ff5986c6f6a7c1d54c5f6c172d320863e5f",
+  "source_files_overlaid": 53,
+  "snapshot_source_changed_by_checks": [],
+  "git_index_unchanged": true,
+  "excluded_submission_tree_present": false,
+  "local_env_file_present": false,
+  "verification": "HEAD archive plus explicit candidate files; existing installed dependencies reused; no fresh install or committed-checkout claim"
+}

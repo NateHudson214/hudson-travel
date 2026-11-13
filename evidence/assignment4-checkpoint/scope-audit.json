@@ -1,0 +1,30 @@
+{
+  "candidate_file_count_before_review_artifacts": 53,
+  "excluded_assignment3_submission_files": [
+    "submission/assignment3-part2/demo-script.md",
+    "submission/assignment3-part2/links.json",
+    "submission/assignment3-part2/publication-verification.json",
+    "submission/assignment3-part2/report.md",
+    "submission/assignment3-part3/clean-backend-tests.txt",
+    "submission/assignment3-part3/clean-browser.json",
+    "submission/assignment3-part3/clean-frontend-checks.txt",
+    "submission/assignment3-part3/clean-install-frontend.txt",
+    "submission/assignment3-part3/clean-install-python.txt",
+    "submission/assignment3-part3/clean-mock.jpg",
+    "submission/assignment3-part3/clean-runtime.json",
+    "submission/assignment3-part3/clean-verification.json",
+    "submission/assignment3-part3/publication-verification.json",
+    "submission/assignment3-part3/report.md"
+  ],
+  "blocked_paths": [],
+  "high_signal_credential_candidates": [],
+  "new_locked_packages": [
+    "node_modules/fancy-canvas",
+    "node_modules/lightweight-charts"
+  ],
+  "removed_locked_packages": [],
+  "changed_existing_locked_packages": [],
+  "final_candidate_file_count": 62,
+  "final_credential_candidate_files": [],
+  "missing_local_markdown_links": []
+}

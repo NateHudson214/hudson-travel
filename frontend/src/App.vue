@@ -2,10 +2,12 @@
 import { onBeforeUnmount, ref } from 'vue'
 import TravelView from './components/TravelView.vue'
 import SkillsExperience from './components/skills/SkillsExperience.vue'
+import MarketView from './components/MarketView.vue'
 
-const view = ref(window.location.hash === '#skills' ? 'skills' : 'travel')
+const selectedView = () => window.location.hash === '#market' ? 'market' : window.location.hash === '#skills' ? 'skills' : 'travel'
+const view = ref(selectedView())
 function syncView() {
-  view.value = window.location.hash === '#skills' ? 'skills' : 'travel'
+  view.value = selectedView()
 }
 window.addEventListener('hashchange', syncView)
 onBeforeUnmount(() => window.removeEventListener('hashchange', syncView))
@@ -15,11 +17,13 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncView))
   <nav class="app-navigation" aria-label="Application views">
     <a href="#travel" :aria-current="view === 'travel' ? 'page' : undefined">Hudson Travel</a>
     <a href="#skills" :aria-current="view === 'skills' ? 'page' : undefined">Skills Prototype</a>
+    <a href="#market" :aria-current="view === 'market' ? 'page' : undefined">Market</a>
   </nav>
   <KeepAlive>
     <TravelView v-if="view === 'travel'" />
-    <SkillsExperience v-else />
+    <SkillsExperience v-else-if="view === 'skills'" />
   </KeepAlive>
+  <MarketView v-if="view === 'market'" />
 </template>
 
 <style scoped>

@@ -1,5 +1,26 @@
 # Hudson Travel
 
+## Assignment 4.1 current verification
+
+The Market view now includes Yahoo ingestion, WebSocket delivery, synchronized
+candlestick/volume panes, status/age displays and isolated SQLite replay. Step 7
+observed one actual Yahoo HTTP 200 response with 391 observations in temporary
+storage; the controlled outage/restart demo and full regression checks passed.
+This was one after-hours fetch, not proof of continuously changing market data.
+
+Read the [requirements matrix, evidence and remaining review items](docs/assignment4-final-review.md)
+and [local Assignment 4.1 report draft](assignment4/part1/report.md). For a repeatable
+synthetic demonstration with no Yahoo calls, run from the repository root:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -m backend.scripts.run_market_demo
+```
+
+Open `http://127.0.0.1:5188/#market`; use the clearly labeled demo controls for
+outage, revisions, recovery and restart. Ctrl+C stops only the demo processes.
+Normal application startup does not load these controls. No commit/publication
+or submission is part of this review. Earlier milestone notes below are historical.
+
 Hudson Travel is a small Vue and FastAPI application for searching offered
 stays by hotel name and managing simulated bookings. Part 1 provides the hotel
 search. The current Part 2 feature-branch work seeds SQLite and provides
@@ -559,3 +580,67 @@ The student completed the final VS Code review, and the complete automated,
 documentation, evidence, protected-file, ignore, and read-only database gate
 passed on the feature branch and merged `main`. The feature branch and final
 merged checkpoint are published; Canvas submission remains a manual step.
+
+
+## Assignment 4.1 — Step 2 market storage
+
+Provider-neutral candle observations and isolated SQLite reconciliation/replay
+are implemented in `backend/app/market/`. No market feed, WebSocket, chart,
+route or startup integration is enabled. No new dependency or configuration is
+needed. Market storage is separate from travel and skills databases and opens
+only when explicitly instantiated. See [the contract, reconciliation rules,
+replay procedure and focused test command](docs/assignment4-market-storage.md).
+
+
+## Assignment 4.1 — Step 3 Yahoo ingestion
+
+A one-shot Yahoo Finance chart adapter now feeds the isolated market store using
+the existing httpx dependency. It preserves unknown provider update times and
+labels successor-based candle completion as inferred. Controlled-response tests
+cover feed unavailability without replacing saved data. No scheduler, startup
+integration, WebSocket or chart is enabled. See
+[provider semantics, limits and test command](docs/assignment4-yahoo-ingestion.md).
+
+
+## Assignment 4.1 — Step 4 backend market stream
+
+The backend exposes `ws://localhost:8000/api/market/ws?after_sequence=0`.
+Market startup is lazy: the first subscription starts one shared AAPL polling
+owner, and the last disconnect or application shutdown stops it and closes its
+HTTP client. Use the existing single-worker startup command. Ordinary travel and
+skills use does not open a market database or poll Yahoo. No new dependency,
+frontend view, WebSocket proxy or chart is added at this step.
+
+The stream replays persisted observations and resumes live delivery from durable
+journal cursors. Provider availability, connection state and data age stay
+separate. See [protocol, lifecycle, limits and controlled verification](docs/assignment4-market-stream.md).
+
+
+## Assignment 4.1 — Step 5 Market view
+
+Open `http://localhost:5173/#market` with the normal backend/frontend commands.
+The separate Market tab shows AAPL candle observations, source, connection and
+provider status, candle/receipt ages and unknown source-update time. Opening the
+view subscribes to the feed; leaving it closes this subscription and its timers.
+Saved browser state and replay cursor are kept together; Disconnect/Reconnect
+and Rebuild saved market data provide explicit recovery controls.
+
+The existing Vite development proxy now forwards the market WebSocket path. No
+charts, new dependencies, package changes or backend changes are added in Step 5.
+See [client behavior, cache limits and controlled verification](docs/assignment4-market-view.md).
+
+
+## Assignment 4.1 — Step 6 market charts
+
+Market now includes synchronized candlestick and volume panes using
+`lightweight-charts` 5.3.0 (and required `fancy-canvas` 2.1.0). The shared time axis
+is UTC. Faded/amber candles are provisional; the inspector and existing table
+retain exact strings, revisions and completion labels. Existing source/age/feed
+status remains visible. Late and revised observations replace chart points without
+changing the feed, browser cursor or SQLite contract. Leaving Market removes
+the chart, resize observer and callbacks along with its existing subscription.
+
+The exact dependency additions are recorded in the frontend manifest/lockfile;
+normal fresh setup uses those files. See [library references, attribution, limits
+and controlled browser verification](docs/assignment4-market-charts.md).
+Live Yahoo availability is not established by synthetic chart verification.

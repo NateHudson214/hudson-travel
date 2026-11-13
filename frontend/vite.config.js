@@ -17,6 +17,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      '/api/market/ws': { target: 'http://localhost:8000', ws: true },
       '/api': 'http://localhost:8000',
     },
   },

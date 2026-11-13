@@ -1,0 +1,38 @@
+[
+  {
+    "check": "backend-tests",
+    "exit_code": 0,
+    "seconds": 6.463,
+    "log": "backend-tests.txt"
+  },
+  {
+    "check": "frontend-tests",
+    "exit_code": 0,
+    "seconds": 0.723,
+    "log": "frontend-tests.txt"
+  },
+  {
+    "check": "oxlint",
+    "exit_code": 0,
+    "seconds": 0.133,
+    "log": "oxlint.txt"
+  },
+  {
+    "check": "eslint",
+    "exit_code": 0,
+    "seconds": 0.953,
+    "log": "eslint.txt"
+  },
+  {
+    "check": "production-build",
+    "exit_code": 0,
+    "seconds": 1.231,
+    "log": "production-build.txt"
+  },
+  {
+    "check": "diff-check",
+    "exit_code": 0,
+    "seconds": 0.294,
+    "log": "diff-check.txt"
+  }
+]

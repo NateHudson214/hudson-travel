@@ -122,3 +122,58 @@ When the user says "AutoLoop: run the smoke test", run the SmokeTest macro. If a
 in-scope check fails, use the AutoLoop rules to make the smallest correction and
 repeat the smoke test until it passes, five correction cycles are exhausted, or
 a stopping condition is reached.
+
+
+## Assignment 4.1 Market Data
+
+- Keep market logic in `backend/app/market/` and market storage separate from
+  travel/skills databases. Do not reinterpret existing course CSVs as feed data.
+- Follow `docs/assignment4-market-storage.md` for identity, source/receipt time,
+  completion, revision, duplicate/stale handling and bounded journal replay.
+- Preserve observation history. Replay uses persisted sequence, not wall-clock
+  sorting, and applies only accepted records to reconstructed candle state.
+- Use temporary databases and controlled observations in storage tests. Feed
+  integration must document actual upstream time and completion semantics.
+
+- Read `docs/assignment4-yahoo-ingestion.md` before integrating the Yahoo feed.
+  Preserve missing per-candle update time as null and label completion inference.
+  A usable HTTP response does not establish real-time freshness. Never substitute
+  quote-level metadata for candle metadata or add overlapping volume snapshots.
+- Keep provider tests controlled and use temporary market storage. Preserve feed
+  unavailability without synthetic fallback. Future polling needs one serial owner.
+
+- Read `docs/assignment4-market-stream.md` before changing market lifecycle or
+  transport. Keep one serial owner per application process and use one worker.
+  Start polling only for market subscriptions; cancel and await the owner and
+  close its HTTP client on last disconnect and lifespan shutdown.
+- Deliver journal sequences through a fixed initial replay boundary, then resume
+  after the last scanned sequence. Keep sends bounded and release subscriptions
+  during cancellation. Provider outage must not erase candles or imply socket
+  disconnection; missing source update times remain unknown.
+
+- Read `docs/assignment4-market-view.md` before changing the Vue market client.
+  Keep Market outside KeepAlive so unmount releases sockets, timers and the
+  subscription. Preserve Travel and Skills caching and existing HTTP proxy rules.
+- Save market candle heads and their cursor as one versioned browser-storage
+  entry. Apply only accepted revisions, ignore redelivered sequences, and never
+  advance a saved cursor separately from reconstructed state. Missing provider
+  source-update time stays Unknown; connection failure does not imply provider
+  failure. Keep controlled browser evidence explicitly labeled synthetic.
+
+- Read `docs/assignment4-market-charts.md` before changing chart presentation.
+  Keep price/volume aligned on one time axis and preserve observed timestamps;
+  never sum replacement volume snapshots or fabricate missing candles. Charts
+  consume accepted state without changing persistence/cursor semantics.
+- Preserve provisional/inferred completion labels, exact stored price strings
+  outside numeric rendering, accessible tabular fallback and TradingView credit.
+  Dispose chart, observer, crosshair callback and scheduled paint on unmount.
+
+- Read `docs/assignment4-final-review.md` before final verification or claims of
+  completion. Keep the repeatable demo explicitly synthetic, in temporary storage,
+  and separate from normal startup. Its MockTransport must never dispatch Yahoo
+  or model traffic. Preserve existing environment files, CSVs and databases.
+- The authorized Step 7 live attempt is exhausted: do not repeat it, select another
+  evidence filename to bypass the guard, or silently retry without explicit new
+  user authorization. Live evidence and controlled evidence must remain distinct.
+- Keep Assignment 4.1 reporting in `assignment4/part1/report.md`. Do not present
+  the earlier Assignment 3 HEAD as a tested/submitted Assignment 4.1 commit.

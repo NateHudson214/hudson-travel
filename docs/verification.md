@@ -1,5 +1,17 @@
 # Hudson Travel Verification
 
+Assignment 4.1 now has a separate [requirements/evidence review](assignment4-final-review.md)
+and explicit controlled outage runner. The ordinary automated commands below
+include market tests and make no live Yahoo request. To exercise the repeatable
+market-only demonstration without touching application databases:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -m backend.scripts.run_market_demo
+```
+
+Open `http://127.0.0.1:5188/#market` and follow the Step 7 guide. Do not repeat the
+already-consumed one-shot live check as part of routine verification.
+
 Run these checks from the repository root unless a different directory is noted.
 Do not modify the CSV files during verification.
 
