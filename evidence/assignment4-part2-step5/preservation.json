@@ -1,0 +1,34 @@
+{
+  "baseline_files_checked": 403,
+  "intended_existing_file_changes": [
+    "README.md",
+    "backend/app/main.py",
+    "backend/app/market/backtest_routes.py",
+    "backend/scripts/market_demo.py",
+    "frontend/src/api/marketChart.js",
+    "frontend/src/components/MarketCharts.vue",
+    "frontend/src/components/MarketView.vue"
+  ],
+  "all_other_baseline_files_databases_CSVs_environment_dependencies_prior_reports_and_evidence": "unchanged",
+  "new_project_instance_files": [],
+  "head_and_index_unchanged": true,
+  "source_sha256": {
+    "backend/app/market/bounded_request.py": "8b243295aa0410180f05441955fe9a8c1d850cbfc57187bd10d9afa9eb142267",
+    "backend/app/market/indicator_routes.py": "70f8cfe717ddef8afa95a9eacb206f0c99a73a291baf289c822e1e24e4d6b516",
+    "backend/app/market/backtest_routes.py": "59f2a21ccf248fd671ad6b8eba1f42d419cc6ee64a888028613fce473af2c785",
+    "backend/app/main.py": "1a286bd915db46a35ef7cf6e489030790fdfb439926bf7261f88fa63969eb700",
+    "backend/scripts/market_demo.py": "a6742004549e42b5112ef144be42a3e84b484f79d4a951f1f47eebb556dc420e",
+    "backend/scripts/market_workstation_demo.py": "ba8b2ce72fe7020aa81fe337ee4017da9107cb235925f29b816f1ef10c20b16c",
+    "backend/scripts/run_market_workstation_demo.py": "0b2b69ad9c3f2502f283d414b4d4b334c16d239ffcfe094c07e6966ab8f41249",
+    "backend/tests/test_market_workstation.py": "1dca7d70ab2279a504c6b00236cc1564f5f0aea265c748fa4108b9fa6e416204",
+    "frontend/src/api/marketWorkstation.js": "6d4325f79998d763dcd5332edb67b28ac22781e49fc23dbf1b55918f8ca3114a",
+    "frontend/src/api/marketWorkstation.test.js": "3b880db2f62819f83bb3298ddd57139746ebbc5961b275f07c59a83f811f7998",
+    "frontend/src/api/marketChart.js": "3561a1e0ba88e8009b275475b4649353a205d01630e3e103308514240f6c0b1c",
+    "frontend/src/api/workstationCharts.test.js": "9c2f4086de264c972937844e6f9e94718f224c61f587e8dd1d77d54db0cd3c3e",
+    "frontend/src/api/equityChart.js": "25c510baab18ef0045bdae9653f2fb1e4494f12b970829bfebe811a092d09c5d",
+    "frontend/src/components/EquityChart.vue": "99a16758e30f4f61c27f39acc72480fd6bea2fca424fffc899e8dca24130291f",
+    "frontend/src/components/BacktestWorkstation.vue": "694a201d6c14ba64c0baa7b17090f8682f8148a181efb32be8a4ba9e367cb71e",
+    "frontend/src/components/MarketCharts.vue": "99c8396451bd846b00abe1e769d5f09767ececa0af4347aeabc8b4410e116433",
+    "frontend/src/components/MarketView.vue": "d2de8c1439d461e880dc7e7e6ecdcf0ebec202eb899af52c575ac994a1c18ecd"
+  }
+}

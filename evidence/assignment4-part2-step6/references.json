@@ -1,0 +1,56 @@
+{
+  "checked_date": "2026-11-30",
+  "package": {
+    "name": "@playwright/test",
+    "version": "1.65.1",
+    "integrity": "sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==",
+    "source": "https://registry.npmjs.org/@playwright/test/latest"
+  },
+  "actions": {
+    "checkout": {
+      "official_ref": "https://api.github.com/repos/actions/checkout/git/refs/tags/v6",
+      "tag": "v6",
+      "commit": "d23441a48e516b6c34aea4fa41551a30e30af803"
+    },
+    "setup-python": {
+      "official_ref": "https://api.github.com/repos/actions/setup-python/git/refs/tags/v6",
+      "tag": "v6",
+      "commit": "ece7cb06caefa5fff74198d8649806c4678c61a1"
+    },
+    "setup-node": {
+      "official_ref": "https://api.github.com/repos/actions/setup-node/git/refs/tags/v6",
+      "tag": "v6",
+      "commit": "249970729cb0ef3589644e2896645e5dc5ba9c38"
+    },
+    "upload-artifact": {
+      "official_ref": "https://api.github.com/repos/actions/upload-artifact/git/refs/tags/v5",
+      "tag": "v5",
+      "commit": "330a01c490aca151604b8cf639adc76d48f6c5d4"
+    }
+  },
+  "python": {
+    "version": "3.14.7",
+    "source": "https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json",
+    "linux_x64_files": [
+      {
+        "filename": "python-3.14.7-linux-24.04-x64.tar.gz",
+        "arch": "x64",
+        "platform": "linux",
+        "platform_version": "24.04",
+        "download_url": "https://github.com/actions/python-versions/releases/download/3.14.7-31064857500/python-3.14.7-linux-24.04-x64.tar.gz"
+      }
+    ]
+  },
+  "node": {
+    "version": "24.20.0",
+    "source": "https://raw.githubusercontent.com/actions/node-versions/main/versions-manifest.json",
+    "linux_x64_files": [
+      {
+        "filename": "node-24.20.0-linux-x64.tar.gz",
+        "arch": "x64",
+        "platform": "linux",
+        "download_url": "https://github.com/actions/node-versions/releases/download/24.20.0-33034074684/node-24.20.0-linux-x64.tar.gz"
+      }
+    ]
+  }
+}

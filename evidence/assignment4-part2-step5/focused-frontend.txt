@@ -1,0 +1,35 @@
+✔ loads all snapshot pages atomically, preserving exact values and original receipt evidence (1.880292ms)
+✔ loading another run immediately clears the old account and failed selection stays clear (1.150709ms)
+✔ rejects inconsistent historical pages: hash (0.658167ms)
+✔ rejects inconsistent historical pages: incomplete (0.476458ms)
+✔ rejects inconsistent historical pages: duplicate-fill (0.39825ms)
+✔ rejects inconsistent historical pages: cursor (0.367792ms)
+✔ rejects inconsistent historical pages: bad-amount (0.478125ms)
+✔ superseded load cannot replace a newer account even if its fetch ignores abort (0.700917ms)
+✔ dispose aborts active requests and ignores late completions (0.24325ms)
+✔ creation retry preserves the exact run ID and immutable payload despite caller edits (1.138125ms)
+✔ restores only a run selection, reloads the account from the server and verifies replay (2.075833ms)
+✔ malformed selection or storage failure cannot manufacture balances (0.483958ms)
+✔ failed creation 404 produces a visible safe error with no stale account (0.074541ms)
+✔ failed creation 409 produces a visible safe error with no stale account (0.033042ms)
+✔ failed creation 413 produces a visible safe error with no stale account (0.029542ms)
+✔ failed creation 422 produces a visible safe error with no stale account (0.029584ms)
+✔ failed creation 503 produces a visible safe error with no stale account (0.028875ms)
+✔ indicator update debounces, validates revisions, excludes no data by itself and does not mutate heads (0.414125ms)
+✔ new revisions clear lines immediately and superseded indicator responses are ignored (0.161542ms)
+✔ duplicate or mismatched indicator points never reach the chart (0.119667ms)
+✔ indicator retry, limits and cleanup retain no late responses or pending timers (0.979625ms)
+✔ exact ratios are converted only for rendering and invalid chart numbers fail (0.238916ms)
+✔ backend SMA ratios and crossings align with completed bars, without treating markers as fills (1.033667ms)
+✔ duplicate delivery is deduplicated and unmatched revisions or provisional heads have no overlay (0.3115ms)
+✔ SMA lines use the price pane, markers replace after revision, and overlay refresh preserves zoom (0.573708ms)
+✔ equity chart plots close-sampled points once, resizes, and cleans up scheduled work (0.293334ms)
+✔ unplottable equity removes the chart but never rounds or rewrites exact values (0.128708ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.974875

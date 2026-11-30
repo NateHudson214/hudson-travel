@@ -1,0 +1,45 @@
+{
+  "milestone": "Assignment 4.2 Step 4",
+  "date": "2026-11-19",
+  "python_version": "3.14.7",
+  "node_version": "v24.20.0",
+  "focused_passed": 55,
+  "backend_passed": 785,
+  "frontend_passed": 120,
+  "checks": [
+    {
+      "check": "backend-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 8.093
+    },
+    {
+      "check": "frontend-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 0.745
+    },
+    {
+      "check": "oxlint",
+      "exit_code": 0,
+      "elapsed_seconds": 0.073
+    },
+    {
+      "check": "eslint",
+      "exit_code": 0,
+      "elapsed_seconds": 0.861
+    },
+    {
+      "check": "production-build",
+      "exit_code": 0,
+      "elapsed_seconds": 0.857
+    }
+  ],
+  "warnings": "two existing FastAPI/Starlette test-client deprecations",
+  "provider_requests": false,
+  "dependencies_installed": false,
+  "UI_changes": false,
+  "observation_driven_execution_enabled": false,
+  "browser_tested": false,
+  "actions_tested": false,
+  "data": "controlled fixtures and temporary stores only; no existing project databases opened",
+  "persistence": "completed immutable runs saved atomically; restart/replay tested; no background jobs"
+}

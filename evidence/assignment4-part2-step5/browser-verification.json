@@ -1,0 +1,111 @@
+{
+  "kind": "CONTROLLED SYNTHETIC WORKSTATION BROWSER VERIFICATION; NOT LIVE YAHOO EVIDENCE",
+  "date": "2026-11-20",
+  "origin": "http://127.0.0.1:5189/#market",
+  "initial": {
+    "candles": 29,
+    "completed": 28,
+    "unfinished": 1,
+    "fast": 5,
+    "slow": 20,
+    "bullish_crossover_visible": true
+  },
+  "revision": {
+    "candles": 30,
+    "completed": 29,
+    "unfinished": 1,
+    "latest_close": "104.2",
+    "latest_volume": 3000,
+    "latest_revision": 2,
+    "frozen_account_unchanged": true
+  },
+  "known_ledger": {
+    "run_id": "controlled-ledger",
+    "cash": "10008",
+    "realized_pnl": "8",
+    "unrealized_pnl": "0",
+    "shares": 0,
+    "pending_orders": 1,
+    "source_receipts_distinct_from_modeled_fills": true,
+    "replay_matched": true
+  },
+  "created_via_UI": {
+    "run_id": "controlled-browser",
+    "provenance": "controlled",
+    "cash": "9893",
+    "shares": 1,
+    "open_basis": "107",
+    "unrealized_pnl": "-1.8",
+    "equity": "9998.2",
+    "created_during_controlled_outage": true
+  },
+  "conflict": {
+    "visible_error": true,
+    "old_result_cleared": true,
+    "historical_charts_removed": true
+  },
+  "no_trade": {
+    "cash": "10000",
+    "completed_exits": 0,
+    "win_rate": "N/A"
+  },
+  "outage": {
+    "connection": "connected",
+    "provider": "Unavailable",
+    "source_update_time": "Unknown",
+    "receipt_age_increased": true,
+    "charts_and_frozen_account_retained": true
+  },
+  "responsive": {
+    "desktop": {
+      "viewport": 1280,
+      "document_width": 1280,
+      "chart_width": 1046
+    },
+    "mobile": {
+      "viewport": 390,
+      "document_width": 390,
+      "chart_width": 316
+    },
+    "viewport_override_reset": true
+  },
+  "navigation_cleanup": {
+    "price_and_equity_chart_containers": 0,
+    "subscribers": 0,
+    "owner_running": false
+  },
+  "reload_and_service_restart": {
+    "selected_run_restored": true,
+    "price_chart_containers": 2,
+    "equity_chart_containers": 1,
+    "replay_equal_after_reopen": true,
+    "retired_owners_stopped": true
+  },
+  "sampled_console_warnings_or_errors": [],
+  "final_subscription_cleanup": {
+    "controlled_demo": true,
+    "mode": "available",
+    "revised": true,
+    "poll_requests": 205,
+    "restart_count": 1,
+    "replay_equal_after_reopen": true,
+    "subscribers": 0,
+    "owner_running": false,
+    "retired_owners_stopped": true,
+    "provider_status": "available",
+    "journal_count": 4303,
+    "candle_count": 30,
+    "outcomes": {
+      "accepted": 33,
+      "duplicate": 4270,
+      "stale": 0,
+      "incomplete_regression": 0
+    }
+  },
+  "screenshots": [
+    "controlled-account-desktop.jpg",
+    "controlled-sma-desktop.jpg",
+    "controlled-charts-desktop.jpg",
+    "controlled-mobile.jpg"
+  ]
+}

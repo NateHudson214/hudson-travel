@@ -1,0 +1,12 @@
+{
+  "baseline_files_checked": 373,
+  "only_existing_file_changed": "README.md documentation addition",
+  "existing_source_indicators_databases_environment_CSVs_reports_dependencies_and_evidence": "unchanged",
+  "head_and_index_unchanged": true,
+  "new_source_sha256": {
+    "backend/app/market/accounting.py": "8bb3412c10b4047137830201e76d66cb87d603ebecead4614e2ee0b9b01629e2",
+    "backend/app/market/simulation.py": "54bbb61bc88c4057c03be1f7a8fc8fc9541ee51d37fc7c44238f8b6b5970f839",
+    "backend/app/market/simulation_storage.py": "1d26841ea579e72fdb80669d4938484126d60d9148ff11b012e8dcece04e5478",
+    "backend/tests/test_market_simulation.py": "09d2b5283917155c8130bb9232e74db610f0240b0364a44112f934e0076b4295"
+  }
+}

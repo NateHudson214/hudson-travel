@@ -1,3 +1,5 @@
+import { plotRatio } from './marketWorkstation.js'
+
 // Presentation only. Never changes observations, revisions, or replay cursors.
 export function projectCandles(rows) {
   const byTime = new Map()
@@ -29,14 +31,31 @@ export function projectCandles(rows) {
     signature: JSON.stringify(sorted.map(([time, row]) => [time, row.revision, row.sequence, row.observation])) }
 }
 
-export function createMarketChart({ container, createChart, candlestickType, histogramType,
+export function projectIndicators(points, metadata) {
+  const fast = [], slow = [], markers = [], seen = new Set()
+  for (const point of [...points].sort((a, b) => Date.parse(a.candle_start) - Date.parse(b.candle_start))) {
+    const time = Date.parse(point.candle_start) / 1000, row = metadata.get(time)
+    if (!row || !row.observation.complete || row.sequence !== point.sequence || row.revision !== point.revision || seen.has(time)) continue
+    seen.add(time)
+    for (const [key, output] of [['fast_exact', fast], ['slow_exact', slow]]) {
+      const value = plotRatio(point[key])
+      output.push(value === null ? { time } : { time, value })
+    }
+    if (point.crossover) markers.push({ time, position: point.crossover === 'bullish' ? 'belowBar' : 'aboveBar',
+      shape: point.crossover === 'bullish' ? 'arrowUp' : 'arrowDown',
+      color: point.crossover === 'bullish' ? '#6945b5' : '#a85c10', text: point.crossover === 'bullish' ? 'Bullish cross' : 'Bearish cross' })
+  }
+  return { fast, slow, markers }
+}
+
+export function createMarketChart({ container, createChart, candlestickType, histogramType, lineType = null, createMarkers = null,
   observeResize = callback => new ResizeObserver(callback),
   requestFrame = requestAnimationFrame, cancelFrame = cancelAnimationFrame,
   onInspect = () => {}, onError = () => {},
 }) {
-  let chart, observer, candleSeries, volumeSeries, frame = null, pending = null
+  let chart, observer, candleSeries, volumeSeries, fastSeries, slowSeries, markerPlugin, frame = null, pending = null
   let disposed = false, previousSignature = null, previousCount = 0, previousPhase = null
-  let metadata = new Map(), selectedTime = null
+  let metadata = new Map(), selectedTime = null, previousOverlay = null
   function inspect(event) {
     if (!disposed) { selectedTime = event.time ?? null; onInspect(metadata.get(selectedTime) ?? null) }
   }
@@ -46,6 +65,7 @@ export function createMarketChart({ container, createChart, candlestickType, his
     if (frame !== null) cancelFrame(frame)
     frame = pending = null
     observer?.disconnect()
+    markerPlugin?.detach()
     if (chart) { chart.unsubscribeCrosshairMove(inspect); chart.remove() }
     metadata.clear()
   }
@@ -61,6 +81,11 @@ export function createMarketChart({ container, createChart, candlestickType, his
     candleSeries = chart.addSeries(candlestickType, { title: 'Price', priceLineVisible: false }, 0)
     volumeSeries = chart.addSeries(histogramType, { title: 'Volume', priceFormat: { type: 'volume' },
       priceLineVisible: false }, 1)
+    if (lineType) {
+      fastSeries = chart.addSeries(lineType, { title: 'Fast SMA', color: '#6945b5', lineWidth: 2, priceLineVisible: false }, 0)
+      slowSeries = chart.addSeries(lineType, { title: 'Slow SMA', color: '#a85c10', lineWidth: 2, priceLineVisible: false }, 0)
+    }
+    if (createMarkers) markerPlugin = createMarkers(candleSeries, [])
     chart.panes()[0].setStretchFactor(3)
     chart.panes()[1].setStretchFactor(1)
     chart.subscribeCrosshairMove(inspect)
@@ -75,13 +100,14 @@ export function createMarketChart({ container, createChart, candlestickType, his
   function paint() {
     frame = null
     if (disposed || !pending) return
-    const { rows, phase } = pending
+    const { rows, phase, indicators, fast, slow } = pending
     pending = null
     try {
       const data = projectCandles(rows)
       const phaseChanged = previousPhase !== phase
       previousPhase = phase
-      if (data.signature === previousSignature && !phaseChanged) return
+      const overlay = JSON.stringify([indicators, fast, slow])
+      if (data.signature === previousSignature && !phaseChanged && overlay === previousOverlay) return
       const timeScale = chart.timeScale()
       const visible = timeScale.getVisibleRange()
       const logical = timeScale.getVisibleLogicalRange()
@@ -92,7 +118,13 @@ export function createMarketChart({ container, createChart, candlestickType, his
         metadata = data.metadata
         onInspect(metadata.get(selectedTime) ?? null)
       }
-      if (data.candles.length) {
+      if (overlay !== previousOverlay || data.signature !== previousSignature) {
+        const projection = projectIndicators(indicators, data.metadata)
+        fastSeries?.applyOptions({ title: `SMA ${fast}` }); slowSeries?.applyOptions({ title: `SMA ${slow}` })
+        fastSeries?.setData(projection.fast); slowSeries?.setData(projection.slow)
+        markerPlugin?.setMarkers(projection.markers)
+      }
+      if (data.candles.length && (data.signature !== previousSignature || phaseChanged)) {
         if (!previousCount || phase === 'replaying' || (phaseChanged && phase === 'live')) timeScale.fitContent()
         else if (following && logical) {
           const to = data.candles.length - 1 + 2
@@ -101,15 +133,16 @@ export function createMarketChart({ container, createChart, candlestickType, his
       }
       previousCount = data.candles.length
       previousSignature = data.signature
+      previousOverlay = overlay
     } catch {
       onError('The charts could not display these observations. The stored table remains available.')
       dispose()
     }
   }
   return {
-    setRows(rows, phase) {
+    setRows(rows, phase, indicators = [], fast = 5, slow = 20) {
       if (disposed) return
-      pending = { rows, phase }
+      pending = { rows, phase, indicators, fast, slow }
       if (frame === null) frame = requestFrame(paint)
     },
     fit() { if (!disposed && previousCount) chart.timeScale().fitContent() },

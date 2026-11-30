@@ -1,0 +1,154 @@
+{
+  "run_id": "run",
+  "config": {
+    "strategy_version": "sma-crossover-v1",
+    "mode": "historical_bar",
+    "execution_policy": "next-observed-completed-open-v1",
+    "source": "controlled",
+    "symbol": "AAPL",
+    "interval_seconds": 60,
+    "currency": "USD",
+    "fast": 1,
+    "slow": 2,
+    "starting_cash": "10000",
+    "fee": "1",
+    "slippage_bps": "0",
+    "dataset_identity": "synthetic-backtest-v1",
+    "algorithm_version": "historical-sma-v1"
+  },
+  "data": {
+    "start": null,
+    "end": null,
+    "kind": "snapshot",
+    "provenance": "controlled",
+    "candles": [
+      {
+        "sequence": 1,
+        "revision": 1,
+        "observation": {
+          "observation_id": "observation-1",
+          "source": "controlled",
+          "symbol": "AAPL",
+          "interval_seconds": 60,
+          "candle_start": "2026-11-18T14:30:00Z",
+          "source_time": "2026-11-18T14:31:00Z",
+          "received_at": "2026-11-18T14:31:03Z",
+          "open": "3",
+          "high": "3",
+          "low": "3",
+          "close": "3",
+          "volume": 10,
+          "complete": true,
+          "completion_basis": "provider_reported",
+          "completion_evidence_time": null
+        }
+      },
+      {
+        "sequence": 2,
+        "revision": 1,
+        "observation": {
+          "observation_id": "observation-2",
+          "source": "controlled",
+          "symbol": "AAPL",
+          "interval_seconds": 60,
+          "candle_start": "2026-11-18T14:31:00Z",
+          "source_time": "2026-11-18T14:32:00Z",
+          "received_at": "2026-11-18T14:32:03Z",
+          "open": "2",
+          "high": "2",
+          "low": "2",
+          "close": "2",
+          "volume": 10,
+          "complete": true,
+          "completion_basis": "provider_reported",
+          "completion_evidence_time": null
+        }
+      },
+      {
+        "sequence": 3,
+        "revision": 1,
+        "observation": {
+          "observation_id": "observation-3",
+          "source": "controlled",
+          "symbol": "AAPL",
+          "interval_seconds": 60,
+          "candle_start": "2026-11-18T14:32:00Z",
+          "source_time": "2026-11-18T14:33:00Z",
+          "received_at": "2026-11-18T14:33:03Z",
+          "open": "3",
+          "high": "3",
+          "low": "3",
+          "close": "3",
+          "volume": 10,
+          "complete": true,
+          "completion_basis": "provider_reported",
+          "completion_evidence_time": null
+        }
+      },
+      {
+        "sequence": 4,
+        "revision": 1,
+        "observation": {
+          "observation_id": "observation-4",
+          "source": "controlled",
+          "symbol": "AAPL",
+          "interval_seconds": 60,
+          "candle_start": "2026-11-18T14:33:00Z",
+          "source_time": "2026-11-18T14:34:00Z",
+          "received_at": "2026-11-18T14:34:03Z",
+          "open": "100",
+          "high": "110",
+          "low": "100",
+          "close": "110",
+          "volume": 10,
+          "complete": true,
+          "completion_basis": "provider_reported",
+          "completion_evidence_time": null
+        }
+      },
+      {
+        "sequence": 5,
+        "revision": 1,
+        "observation": {
+          "observation_id": "observation-5",
+          "source": "controlled",
+          "symbol": "AAPL",
+          "interval_seconds": 60,
+          "candle_start": "2026-11-18T14:34:00Z",
+          "source_time": "2026-11-18T14:35:00Z",
+          "received_at": "2026-11-18T14:35:03Z",
+          "open": "110",
+          "high": "110",
+          "low": "1",
+          "close": "1",
+          "volume": 10,
+          "complete": true,
+          "completion_basis": "provider_reported",
+          "completion_evidence_time": null
+        }
+      },
+      {
+        "sequence": 6,
+        "revision": 1,
+        "observation": {
+          "observation_id": "observation-6",
+          "source": "controlled",
+          "symbol": "AAPL",
+          "interval_seconds": 60,
+          "candle_start": "2026-11-18T14:35:00Z",
+          "source_time": "2026-11-18T14:36:00Z",
+          "received_at": "2026-11-18T14:36:03Z",
+          "open": "110",
+          "high": "110",
+          "low": "110",
+          "close": "110",
+          "volume": 10,
+          "complete": true,
+          "completion_basis": "provider_reported",
+          "completion_evidence_time": null
+        }
+      }
+    ],
+    "through_sequence": null
+  }
+}

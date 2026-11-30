@@ -1,0 +1,45 @@
+
+> frontend@0.0.0 test:browser
+> playwright test
+
+[WebServer] INFO:     Started server process [42675]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8878 (Press CTRL+C to quit)
+[WebServer] (node:42677) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:42678) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] INFO:     127.0.0.1:56673 - "WebSocket /api/market/ws?after_sequence=0" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:56712 - "WebSocket /api/market/ws?after_sequence=88" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:56734 - "WebSocket /api/market/ws?after_sequence=88" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:56740 - "WebSocket /api/market/ws?after_sequence=88" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:56742 - "WebSocket /api/market/ws?after_sequence=0" [accepted]
+[WebServer] INFO:     connection open
+  ✓  1 e2e/market-workstation.spec.js:6:1 › controlled feed: SMAs, duplicates, revisions, outage, persisted replay and cleanup (10.6s)
+[WebServer] INFO:     127.0.0.1:56765 - "WebSocket /api/market/ws?after_sequence=0" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:56806 - "WebSocket /api/market/ws?after_sequence=88" [accepted]
+[WebServer] INFO:     connection open
+  ✓  2 e2e/market-workstation.spec.js:66:1 › known ledger, next-open fills, immutable account, replay and no-trade accounting (2.6s)
+[WebServer] INFO:     127.0.0.1:56907 - "WebSocket /api/market/ws?after_sequence=0" [accepted]
+[WebServer] INFO:     connection open
+  ✓  3 e2e/market-workstation.spec.js:119:1 › request conflicts and mixed snapshot pages clear stale accounts and charts (1.1s)
+[WebServer] INFO:     127.0.0.1:56984 - "WebSocket /api/market/ws?after_sequence=0" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:57025 - "WebSocket /api/market/ws?after_sequence=88" [accepted]
+[WebServer] INFO:     connection open
+  ✓  4 e2e/market-workstation.spec.js:144:1 › responsive charts and Travel/Skills regressions release the market subscription (2.3s)
+[WebServer] INFO:     Shutting down
+[WebServer] INFO:     Waiting for application shutdown.
+[WebServer] INFO:     Application shutdown complete.
+[WebServer] INFO:     Finished server process [42675]
+
+  4 passed (19.3s)

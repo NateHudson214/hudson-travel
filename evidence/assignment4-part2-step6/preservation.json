@@ -1,0 +1,37 @@
+{
+  "baseline_file_count": 431,
+  "changed_existing_files": [
+    ".gitignore",
+    "README.md",
+    "frontend/eslint.config.js",
+    "frontend/package-lock.json",
+    "frontend/package.json"
+  ],
+  "all_other_baseline_files_unchanged": true,
+  "protected_files_checked": [
+    ".env.example",
+    "backend/data/bookings.csv",
+    "backend/data/hotels.csv",
+    "backend/data/trips.csv",
+    "backend/data/users.csv",
+    "backend/instance/hudson_travel.sqlite3",
+    "backend/instance/skills_prototype.sqlite3",
+    ".env"
+  ],
+  "protected_file_count": 8,
+  "protected_files_unchanged": true,
+  "prior_part2_sources_and_evidence_unchanged": true,
+  "existing_runtime_lock_entries_unchanged": true,
+  "added_lock_entries": [
+    "node_modules/@playwright/test",
+    "node_modules/playwright",
+    "node_modules/playwright-core"
+  ],
+  "backend_requirements_unchanged": true,
+  "head": "73bfa5139081a82d033d72d9780f2181e397732f",
+  "staged_files": [],
+  "provider_requests": 0,
+  "observation_driven_execution_enabled": false,
+  "committed": false,
+  "pushed": false
+}

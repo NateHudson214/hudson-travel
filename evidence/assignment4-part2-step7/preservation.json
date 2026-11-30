@@ -1,0 +1,41 @@
+{
+  "baseline_files": 455,
+  "changed_existing_files": [
+    "README.md"
+  ],
+  "all_other_existing_files_unchanged": true,
+  "protected_files": [
+    ".env",
+    ".env.example",
+    "backend/data/bookings.csv",
+    "backend/data/hotels.csv",
+    "backend/data/trips.csv",
+    "backend/data/users.csv",
+    "backend/instance/hudson_travel.sqlite3",
+    "backend/instance/skills_prototype.sqlite3",
+    "work/assignment4-checkpoint/candidate-source/.env.example",
+    "work/assignment4-checkpoint/candidate-source/backend/data/bookings.csv",
+    "work/assignment4-checkpoint/candidate-source/backend/data/hotels.csv",
+    "work/assignment4-checkpoint/candidate-source/backend/data/trips.csv",
+    "work/assignment4-checkpoint/candidate-source/backend/data/users.csv"
+  ],
+  "protected_files_unchanged": true,
+  "source_dependencies_prior_reports_evidence_unchanged": true,
+  "normal_databases_used_for_offline_check": false,
+  "temporary_browser_and_offline_directories_remaining": [],
+  "test_ports": [
+    8878,
+    5299
+  ],
+  "test_listeners_remaining": 0,
+  "head": "73bfa5139081a82d033d72d9780f2181e397732f",
+  "branch": "codex/assignment4-part1-market-data",
+  "staged_files": [],
+  "committed": false,
+  "pushed": false,
+  "published": false,
+  "submitted": false,
+  "provider_requests": 0,
+  "workflow_static_validation": "passed",
+  "documentation_link_check": "passed"
+}

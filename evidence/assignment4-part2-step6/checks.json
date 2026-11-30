@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-30 America/New_York",
+  "scope": "Uncommitted Part 2 working tree; no push or provider requests",
+  "toolchain": {
+    "python": "3.14.7",
+    "node": "24.20.0",
+    "playwright": "1.65.1",
+    "clean_frontend_vite": "8.2.4",
+    "original_frontend_vite_preserved": "8.2.2"
+  },
+  "backend": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -m pytest backend/tests -q -p no:cacheprovider",
+    "exit_code": 0,
+    "passed": 801,
+    "warnings": 2,
+    "new_harness_tests": 7,
+    "environment": "Existing virtual environment; not a fresh Python install"
+  },
+  "frontend": {
+    "command": "npm test",
+    "exit_code": 0,
+    "passed": 147
+  },
+  "lint": {
+    "command": "npm run lint:check",
+    "exit_code": 0,
+    "fixing": false
+  },
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0
+  },
+  "browser": {
+    "command": "npm run test:browser",
+    "exit_code": 0,
+    "passed": 4,
+    "retries": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "data": "Controlled synthetic only"
+  },
+  "clean_install": {
+    "command": "npm ci --ignore-scripts --no-audit --no-fund",
+    "exit_code": 0,
+    "location": "Temporary copy, node_modules transferred into clean working-tree candidate; no existing lock entries upgraded"
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "result": "No broken requirements found"
+  },
+  "workflow_static_review": {
+    "events": [
+      "push",
+      "pull_request"
+    ],
+    "filters": null,
+    "full_sha_actions": 4,
+    "permissions": {
+      "contents": "read"
+    },
+    "no_secrets": true,
+    "yaml_parse": "passed"
+  },
+  "github_actions": {
+    "executed": false,
+    "run_url": null,
+    "reason": "No commit or push authorized; Linux installation, actual triggers and artifact delivery remain unverified"
+  }
+}

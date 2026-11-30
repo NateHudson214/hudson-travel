@@ -644,3 +644,99 @@ The exact dependency additions are recorded in the frontend manifest/lockfile;
 normal fresh setup uses those files. See [library references, attribution, limits
 and controlled browser verification](docs/assignment4-market-charts.md).
 Live Yahoo availability is not established by synthetic chart verification.
+
+
+## Assignment 4.2 — Step 1 implementation plan
+
+The [Step 1 plan](docs/assignment4-part2-plan.md)
+defines SMA/crossover rules, unfinished/revised candle handling, simulated
+execution/accounting, historical versus observation-time evaluation, and future
+reference, browser and GitHub Actions checks. No new setup or dependency is
+required for this planning milestone. Part 4.1 and its evidence remain intact.
+
+
+## Assignment 4.2 — Step 2 pure indicators
+
+The backend now has a pure 5/20 SMA and crossover engine with exact rational
+comparisons, completed-candle filtering, revision/late-candle rebuilds and
+incremental append calculations. It adds no feed, API, trading, chart or setup
+changes. See [semantics, standard-library references, independent verification
+and the focused test command](docs/assignment4-part2-indicators.md).
+
+
+## Assignment 4.2 — Step 3 simulated accounting and persistence
+
+Pure controlled simulation logic now tracks one-share crossover decisions, orders,
+fills, exact cash/basis and realized/unrealized P/L. An explicitly opened separate
+SQLite store provides atomic event/account updates, retries and deterministic
+replay. It is not connected to feed ingestion, application startup or the UI,
+and no new setup or dependency is needed. See [execution/accounting assumptions,
+controlled evidence, tests and the ingestion-batch prerequisite](docs/assignment4-part2-simulation.md).
+
+
+## Assignment 4.2 — Step 4 historical backtesting API
+
+The backend now supports bounded historical SMA backtests with frozen input/config
+snapshots, next-selected-completed-open execution, exact accounting, trades and
+close-sampled equity results. `/api/market/backtests` uses supplied snapshots or
+read-only exports of the existing market journal; it never fetches a provider.
+Saved runs live in a separate, lazily created backtest database. No new dependency
+or setup step is needed. See [API requests, historical timing assumptions, limits
+and controlled verification](docs/assignment4-part2-backtesting.md).
+
+
+## Assignment 4.2 — Step 5 Vue workstation
+
+Market now shows backend-calculated completed-candle SMAs/crossovers and a separate
+historical workstation for immutable runs, exact account results, trade ledgers
+and equity. Existing feed source/ages/status stay visible; current observations
+never automatically trade. No new dependency is needed. See [presentation rules,
+bounded adapter, controlled browser evidence and isolated demo command](docs/assignment4-part2-workstation.md).
+
+
+## Assignment 4.2 — Step 6 controlled browser tests and GitHub Actions
+
+A pinned development-only Playwright runner now retains four repeatable Chromium
+workstation scenarios, with temporary travel/skills/market/backtest stores, a
+clearly labeled synthetic feed and external-network guards. The browser suite
+owns separate test services and checks their cleanup. Normal providers, live
+skills mode and observation-driven trading are not enabled.
+
+See [setup, coverage, primary references, local evidence and hosted CI gaps](docs/assignment4-part2-browser-ci.md).
+Fresh frontend setup uses `npm ci --ignore-scripts --no-audit --no-fund`; browser
+setup separately downloads the matching Chromium headless shell (and Playwright
+helper) with `PLAYWRIGHT_BROWSERS_PATH=../.browser-cache npx --no-install playwright install --only-shell chromium`
+from `frontend/`. Run `PLAYWRIGHT_BROWSERS_PATH=../.browser-cache npm run test:browser`.
+The downloaded cache and browser results are ignored. `npm run lint:check` runs
+both linters without fixes; existing lint scripts remain available.
+
+The workflow runs backend tests, frontend tests, non-fixing lint, production build
+and controlled browser tests on every push and pull request. It pins official
+actions and tool versions, uses read-only repository permissions and needs no
+secrets. CI installs backend requirements with `backend/constraints-ci.txt`,
+which captures the tested Python versions without changing normal requirements;
+this is not a hash-locked or cross-platform guarantee. Local verification passed
+801 backend / 147 frontend / 4 browser tests, lint and build. **No GitHub Actions
+run has been verified: publication and Linux-hosted checks require a later
+authorized commit/push.** Source databases and runtime packages were preserved.
+
+
+## Assignment 4.2 — Step 7 integrated evidence and report
+
+The [Part 2 requirements/evidence review](docs/assignment4-part2-final-review.md)
+and [local report draft](assignment4/part2/report.md) separate controlled browser/
+accounting tests, the earlier actual Yahoo retrieval, and a new offline historical
+backtest of that saved snapshot. No new provider request was made. The offline
+5/20 run used 390 completed bars (one provisional excluded), ended flat with
+cash/equity 9997.88385009765625 USD and realized P/L -2.11614990234375 USD.
+This one-session modeled loss is not evidence of live execution or general
+strategy performance. Temporary storage reopen/replay and independent SMA/ledger
+checks passed without opening the normal application stores.
+
+Current local checks passed 801 backend / 147 frontend / 4 controlled browser
+tests, non-fixing lint and production build using existing installations. The
+report remains a draft: a submitted Part 2 commit, published supporting links,
+actual hosted GitHub Actions evidence, instructor access checks and an accessible
+30–60-second Part 2 video are still pending. No commit, push, publication or
+Canvas submission occurred. Earlier reports/databases and feed contracts remain
+preserved; observation-driven trading remains disabled.

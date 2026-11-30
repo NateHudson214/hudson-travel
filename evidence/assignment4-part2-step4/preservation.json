@@ -1,0 +1,17 @@
+{
+  "baseline_files_checked": 387,
+  "existing_file_changes": {
+    "README.md": "documentation addition",
+    "backend/app/main.py": "five lines registering lazy historical API/path/clock"
+  },
+  "all_other_existing_files_databases_CSVs_environment_dependencies_reports_and_evidence": "unchanged",
+  "new_project_instance_files": [],
+  "head_and_index_unchanged": true,
+  "source_sha256": {
+    "backend/app/market/backtest.py": "c6b09f2fa4a2f4792c7f1dd7af7c37a1eba1bef3e3d52784a6cec1d9f3e20214",
+    "backend/app/market/backtest_storage.py": "e50173300c31f53d687aee498c7a985d80203295ff338c4ae562654038cfa962",
+    "backend/app/market/backtest_routes.py": "0e31a5a879833f675ee2c4c6005e620ddacd023b57de98d038ef51469e0ca3d0",
+    "backend/tests/test_market_backtest.py": "9ad43fb010c24838a6885e3707235771fc4456a7e87b68442ab2791e31d45344",
+    "backend/app/main.py": "565cb45bff330f42abfd0ceb46e31f4a3169c09a4a72ae4cd2fb893fabdcfcf6"
+  }
+}

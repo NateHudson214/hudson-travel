@@ -1,0 +1,45 @@
+{
+  "milestone": "Assignment 4.2 Step 3",
+  "date": "2026-11-19",
+  "python_version": "3.14.7",
+  "node_version": "v24.20.0",
+  "focused_passed": 62,
+  "backend_passed": 730,
+  "frontend_passed": 120,
+  "checks": [
+    {
+      "check": "backend-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 7.451
+    },
+    {
+      "check": "frontend-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 0.855
+    },
+    {
+      "check": "oxlint",
+      "exit_code": 0,
+      "elapsed_seconds": 0.087
+    },
+    {
+      "check": "eslint",
+      "exit_code": 0,
+      "elapsed_seconds": 0.936
+    },
+    {
+      "check": "production-build",
+      "exit_code": 0,
+      "elapsed_seconds": 0.875
+    }
+  ],
+  "warnings": "two existing FastAPI/Starlette test-client deprecations",
+  "data": "controlled synthetic fixtures and temporary databases only",
+  "provider_requests": false,
+  "dependency_installation": false,
+  "browser_tested": false,
+  "actions_tested": false,
+  "application_feed_or_UI_changes": false,
+  "build_output": "/tmp/assignment42-step3/frontend-dist",
+  "backtesting": "not implemented in this milestone"
+}

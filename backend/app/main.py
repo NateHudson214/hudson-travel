@@ -85,6 +85,9 @@ from .openai_client import (
 from .skills.routes import router as skills_router
 from .market.routes import router as market_router
 from .market.service import MarketFeedService
+from .market.backtest_routes import router as backtest_router
+from .market.backtest_storage import DEFAULT_BACKTEST_PATH
+from .market.indicator_routes import router as indicator_router
 
 
 BACKEND_DIRECTORY = Path(__file__).resolve().parent.parent
@@ -112,6 +115,10 @@ app.state.market_service_factory = lambda application: MarketFeedService(
     Path(application.state.market_database_path))
 app.state.market_service = None
 app.include_router(market_router)
+app.state.backtest_database_path = DEFAULT_BACKTEST_PATH
+app.state.backtest_now_provider = lambda: datetime.now(timezone.utc)
+app.include_router(backtest_router)
+app.include_router(indicator_router)
 app.state.skills_database_path = BACKEND_DIRECTORY / "instance" / "skills_prototype.sqlite3"
 app.state.skills_now_provider = lambda: datetime.now(timezone.utc)
 app.state.skills_live_enabled_provider = skills_live_enabled

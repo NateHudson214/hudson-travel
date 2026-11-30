@@ -1,0 +1,45 @@
+{
+  "milestone": "Assignment 4.2 Step 5",
+  "date": "2026-11-20",
+  "python_version": "3.14.7",
+  "node_version": "v24.20.0",
+  "backend_passed": 794,
+  "frontend_passed": 147,
+  "focused_adapter_passed": 9,
+  "focused_frontend_passed": 27,
+  "checks": [
+    {
+      "check": "backend-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 8.241
+    },
+    {
+      "check": "frontend-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 0.671
+    },
+    {
+      "check": "oxlint",
+      "exit_code": 0,
+      "elapsed_seconds": 0.073
+    },
+    {
+      "check": "eslint",
+      "exit_code": 0,
+      "elapsed_seconds": 0.887
+    },
+    {
+      "check": "production-build",
+      "exit_code": 0,
+      "elapsed_seconds": 0.883
+    }
+  ],
+  "browser_data": "explicitly labeled synthetic, temporary databases only",
+  "browser_verified": true,
+  "provider_requests": false,
+  "dependency_installation": false,
+  "observation_driven_execution_enabled": false,
+  "actions_tested": false,
+  "warnings": "two existing backend test-client deprecations; build output intentionally outside repository",
+  "launcher_followup": "graceful shutdown correction verified by bounded start/stop smoke check after regression run"
+}

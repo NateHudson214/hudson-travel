@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-30 America/New_York",
+  "scope": "Integrated Part 2 local working-tree review; documentation/evidence only",
+  "backend": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -m pytest backend/tests -q -p no:cacheprovider",
+    "exit_code": 0,
+    "passed": 801,
+    "existing_warnings": 2
+  },
+  "frontend": {
+    "command": "npm test",
+    "exit_code": 0,
+    "passed": 147
+  },
+  "lint": {
+    "command": "npm run lint:check",
+    "exit_code": 0,
+    "fixing": false
+  },
+  "production_build": {
+    "command": "npm run build -- --outDir /tmp/assignment42-step7/build",
+    "exit_code": 0,
+    "notes": "Initial permission denial writing Vite config cache; authorized rerun passed. Normal external-output-directory notice."
+  },
+  "browser": {
+    "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/assignment42-step6/browsers npm run test:browser",
+    "exit_code": 0,
+    "passed": 4,
+    "retries": 0,
+    "data": "controlled synthetic; temporary stores and network guards"
+  },
+  "installation": {
+    "dependencies_installed": false,
+    "browser_downloaded": false,
+    "python": "3.14.7",
+    "node": "24.20.0",
+    "vite": "8.2.2",
+    "playwright": "1.65.1",
+    "source": "Original existing installation; Step 6 clean locked Vite 8.2.4 result remains separate."
+  },
+  "saved_yahoo_offline_check": {
+    "exit_code": 0,
+    "new_provider_requests": 0,
+    "completed_bars": 390,
+    "excluded_unfinished_bars": 1,
+    "mean_and_warmup_comparisons": 780,
+    "independent_equity_points_checked": 391,
+    "batch_incremental_equal": true,
+    "reopen_replay_equal": true,
+    "identical_retry_equal": true,
+    "temporary_storage_removed": true,
+    "result_file": "saved-yahoo-historical-backtest.json"
+  },
+  "github_actions": {
+    "configured_events": [
+      "push",
+      "pull_request"
+    ],
+    "static_review": "parsed full workflow, checked no filters, read-only contents, four full SHA action pins, no secret references",
+    "hosted_run_verified": false,
+    "run_url": null,
+    "submitted_part2_sha": null,
+    "remaining": "Separate authorization for checkpoint/commit/push, exact hosted run verification and instructor access"
+  },
+  "part2_video": {
+    "provided": false,
+    "url": null,
+    "duration_requirement_seconds": [
+      30,
+      60
+    ]
+  },
+  "source_changes": false,
+  "observation_driven_execution_enabled": false,
+  "provider_requests_this_step": 0,
+  "committed": false,
+  "pushed": false,
+  "published": false,
+  "submitted": false
+}

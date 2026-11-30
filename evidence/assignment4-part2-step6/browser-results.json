@@ -1,0 +1,66 @@
+{
+  "kind": "controlled synthetic local browser tests; NOT Yahoo evidence",
+  "stats": {
+    "startTime": "2026-11-30T19:55:26.255Z",
+    "duration": 19516.712000000003,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser": "Chromium headless shell 159.0.8154.6 / build 1255",
+  "tests": [
+    {
+      "name": "controlled feed: SMAs, duplicates, revisions, outage, persisted replay and cleanup",
+      "status": "passed",
+      "retry": 0,
+      "duration_ms": 10716,
+      "network_evidence": [
+        {
+          "synthetic": true,
+          "unexpected_external_requests": [],
+          "application_errors": []
+        }
+      ]
+    },
+    {
+      "name": "known ledger, next-open fills, immutable account, replay and no-trade accounting",
+      "status": "passed",
+      "retry": 0,
+      "duration_ms": 2606,
+      "network_evidence": [
+        {
+          "synthetic": true,
+          "unexpected_external_requests": [],
+          "application_errors": []
+        }
+      ]
+    },
+    {
+      "name": "request conflicts and mixed snapshot pages clear stale accounts and charts",
+      "status": "passed",
+      "retry": 0,
+      "duration_ms": 1104,
+      "network_evidence": [
+        {
+          "synthetic": true,
+          "unexpected_external_requests": [],
+          "application_errors": []
+        }
+      ]
+    },
+    {
+      "name": "responsive charts and Travel/Skills regressions release the market subscription",
+      "status": "passed",
+      "retry": 0,
+      "duration_ms": 2216,
+      "network_evidence": [
+        {
+          "synthetic": true,
+          "unexpected_external_requests": [],
+          "application_errors": []
+        }
+      ]
+    }
+  ]
+}

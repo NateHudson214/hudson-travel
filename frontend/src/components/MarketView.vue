@@ -1,12 +1,18 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { createMarketClient, marketAge, marketUrl } from '../api/market.js'
 import MarketCharts from './MarketCharts.vue'
+const BacktestWorkstation = defineAsyncComponent(() => import('./BacktestWorkstation.vue'))
+import { createIndicatorClient } from '../api/marketWorkstation.js'
 
 const state = ref({ active: false, connection: 'disconnected', phase: 'cached', cursor: 0,
   candles: [], status: null, statusReceivedAt: null, error: null, cacheWarning: null })
 const clock = ref(performance.now())
-let controller, ticker
+let controller, ticker, indicatorController
+const fast = ref(5), slow = ref(20)
+const indicators = ref({ loading: false, data: null, error: null })
+const indicatorRows = computed(() => (indicators.value.data?.points ?? []).slice(-20).reverse())
+watch([fast, slow], () => indicatorController?.update(state.value.candles, state.value.cursor, fast.value, slow.value))
 const latest = computed(() => state.value.candles.at(-1))
 const rows = computed(() => state.value.candles.slice(-20).reverse())
 const currentStatus = computed(() => state.value.connection === 'connected' && state.value.status !== null)
@@ -28,21 +34,23 @@ const completion = (row) => !row.observation.complete ? 'Provisional' :
 onMounted(() => {
   let storage = null
   try { storage = window.localStorage } catch { /* live use remains available */ }
+  indicatorController = createIndicatorClient({ onChange: next => { indicators.value = next } })
   controller = createMarketClient({ url: marketUrl(window.location).href, storage,
-    onChange: (next) => { state.value = next; clock.value = performance.now() } })
+    onChange: (next) => { state.value = next; clock.value = performance.now(); indicatorController.update(next.candles, next.cursor, fast.value, slow.value) } })
   ticker = window.setInterval(() => { clock.value = performance.now() }, 1000)
   controller.start()
 })
 onBeforeUnmount(() => {
   window.clearInterval(ticker)
   controller?.dispose()
+  indicatorController?.dispose()
 })
 </script>
 
 <template>
   <main class="market-view">
     <header>
-      <p class="market-eyebrow">Assignment 4.1 · Market data</p>
+      <p class="market-eyebrow">Assignment 4.1 + 4.2 · Market workstation</p>
       <h1>AAPL market observations</h1>
       <p>Yahoo Finance · one-minute candles · regular-session request</p>
       <p class="market-note">Availability does not confirm real-time prices. Provider update time and timeliness may be unknown.</p>
@@ -77,7 +85,28 @@ onBeforeUnmount(() => {
     </div>
     <p class="market-note">Rebuild restores the server journal from the beginning. It only replaces this browser’s market cache.</p>
 
-    <MarketCharts :rows="state.candles" :phase="state.phase" />
+    <section aria-labelledby="current-indicators-heading">
+      <h2 id="current-indicators-heading">Completed-candle moving averages</h2>
+      <div class="indicator-controls">
+        <label>Current fast SMA<input v-model.number="fast" type="number" min="1" max="999" step="1"></label>
+        <label>Current slow SMA<input v-model.number="slow" type="number" min="2" max="1000" step="1"></label>
+        <button type="button" @click="indicatorController.retry()">Recalculate indicators</button>
+      </div>
+      <p class="market-note">Backend-calculated annotations of the current {{ state.phase }} candle heads. Revisions can change past crossovers; these are not executed trades. Unfinished candles are excluded. Windows count observed completed candles, including across gaps.</p>
+      <p v-if="indicators.loading" role="status">Recalculating completed-candle indicators…</p>
+      <p v-if="indicators.error" role="alert">{{ indicators.error }}</p>
+      <p v-if="indicators.data">{{ indicators.data.eligible_count }} completed candles · {{ indicators.data.excluded_unfinished_count }} unfinished excluded · settings {{ indicators.data.fast }}/{{ indicators.data.slow }}</p>
+    </section>
+    <MarketCharts :rows="state.candles" :phase="state.phase" :indicators="indicators.data?.points ?? []" :fast="Number(fast)" :slow="Number(slow)" />
+    <div v-if="indicatorRows.length" class="market-table-wrap">
+      <table><caption>Latest completed-candle indicators. Chart timestamps label the opening; a crossover is established at that completed candle’s close. Fractions are exact; decimal output is rounded to 34 significant digits.</caption>
+        <thead><tr><th scope="col">Candle opening (UTC)</th><th scope="col">Fast SMA</th><th scope="col">Slow SMA</th><th scope="col">Exact fast / slow</th><th scope="col">Crossover</th><th scope="col">Revision / completion</th></tr></thead>
+        <tbody><tr v-for="point in indicatorRows" :key="point.candle_id"><th scope="row">{{ new Date(point.candle_start).toISOString() }}</th>
+          <td>{{ point.fast_decimal ?? 'Warming up' }}</td><td>{{ point.slow_decimal ?? 'Warming up' }}</td><td>{{ point.fast_exact ?? '—' }} / {{ point.slow_exact ?? '—' }}</td>
+          <td>{{ point.crossover ?? 'None' }}</td><td>{{ point.revision }} / {{ point.completion_basis }}</td></tr></tbody>
+      </table>
+    </div>
+    <BacktestWorkstation :rows="state.candles" />
 
     <section aria-labelledby="market-observations-heading">
       <h2 id="market-observations-heading">Saved candle observations</h2>
@@ -114,6 +143,9 @@ h1 { margin: .4rem 0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
 button { border: 1px solid #48695f; padding: .65rem 1rem; border-radius: .4rem; background: white; color: #203d37; cursor: pointer; }
 button:hover:not(:disabled) { background: #e9f0ec; color: #203d37; }
 button:focus-visible { outline: 3px solid #527b72; outline-offset: 3px; }
+.indicator-controls { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; }
+.indicator-controls label { font-size: .85rem; }
+.indicator-controls input { display: block; width: 7rem; max-width: 100%; padding: .5rem; margin-top: .3rem; }
 .market-table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 caption { text-align: left; padding: .75rem 0; }

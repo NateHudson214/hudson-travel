@@ -21,3 +21,8 @@ dist/
 
 # Local verification scratch files
 /work/
+
+# Controlled browser-test output and downloaded browsers
+/frontend/test-results/
+/frontend/playwright-report/
+/.browser-cache/

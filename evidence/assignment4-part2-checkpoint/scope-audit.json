@@ -1,0 +1,65 @@
+{
+  "base_head": "73bfa5139081a82d033d72d9780f2181e397732f",
+  "candidate_count": 109,
+  "candidate_bytes": 1802190,
+  "formats": {
+    ".yml": 1,
+    "": 1,
+    ".md": 9,
+    ".py": 19,
+    ".txt": 36,
+    ".json": 25,
+    ".jpg": 4,
+    ".js": 9,
+    ".mjs": 1,
+    ".vue": 4
+  },
+  "targeted_secret_patterns": [
+    "private_key",
+    "openai_token",
+    "github_token",
+    "aws_access_id",
+    "url_credentials"
+  ],
+  "targeted_secret_matches": [],
+  "scan_limit": "Targeted token/private-key/credential-URL scan, not a guarantee against every possible secret. Binary screenshots checked by type; earlier screenshots retained as controlled evidence.",
+  "lock_audit": {
+    "changed_existing_entries": [
+      ""
+    ],
+    "added_entries": [
+      "node_modules/@playwright/test",
+      "node_modules/playwright",
+      "node_modules/playwright-core"
+    ],
+    "runtime_packages_upgraded": false,
+    "only_new_dev_dependency": "@playwright/test 1.65.1"
+  },
+  "scope": "Part 2 market modules/API/adapters, workstation charts/UI, controlled harness/tests, push+PR workflow, report/docs/evidence; existing Travel/Skills and Part 1 feed/client modules unchanged",
+  "source_fixture_required": "evidence/assignment4-part2-step4/controlled-request.json",
+  "excluded_submission_files": [
+    "submission/assignment3-part2/demo-script.md",
+    "submission/assignment3-part2/links.json",
+    "submission/assignment3-part2/publication-verification.json",
+    "submission/assignment3-part2/report.md",
+    "submission/assignment3-part3/clean-backend-tests.txt",
+    "submission/assignment3-part3/clean-browser.json",
+    "submission/assignment3-part3/clean-frontend-checks.txt",
+    "submission/assignment3-part3/clean-install-frontend.txt",
+    "submission/assignment3-part3/clean-install-python.txt",
+    "submission/assignment3-part3/clean-mock.jpg",
+    "submission/assignment3-part3/clean-runtime.json",
+    "submission/assignment3-part3/clean-verification.json",
+    "submission/assignment3-part3/publication-verification.json",
+    "submission/assignment3-part3/report.md",
+    "submission/assignment4-part1/report.md"
+  ],
+  "no_database_archive_recording_or_environment_file_in_candidates": true,
+  "provider_requests": 0,
+  "final_proposed_checkpoint_files": 119,
+  "final_delta": {
+    "modified": 10,
+    "new": 109
+  },
+  "excluded_submission_file_count": 15
+}

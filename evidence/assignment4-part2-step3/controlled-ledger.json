@@ -1,0 +1,204 @@
+{
+  "kind": "CONTROLLED SYNTHETIC ACCOUNTING EXAMPLE; NOT LIVE YAHOO OR ACTUAL TRADING",
+  "assumptions": {
+    "starting_cash": "10000",
+    "fee_per_fill": "1",
+    "slippage_bps": "0",
+    "quantity": 1
+  },
+  "after_buy": {
+    "run_id": "run",
+    "config": {
+      "strategy_version": "sma-crossover-v1",
+      "mode": "controlled",
+      "execution_policy": "explicit-future-open-v1",
+      "source": "controlled",
+      "symbol": "AAPL",
+      "interval_seconds": 60,
+      "currency": "USD",
+      "fast": 1,
+      "slow": 2,
+      "starting_cash": "10000",
+      "fee": "1",
+      "slippage_bps": "0",
+      "dataset_identity": "synthetic-ledger-v1"
+    },
+    "created_at": "2026-11-18T14:29:00Z",
+    "last_at": "2026-11-18T14:35:03Z",
+    "balance": {
+      "cash": "9899",
+      "quantity": 1,
+      "cost_basis": "101",
+      "realized": "0"
+    },
+    "cursor": 3,
+    "history_count": 3,
+    "history_digest": "8dbe95480a4e973a71e1be070e4e06a531ba07a2b53910ca37eab4d269c11e94",
+    "frontier_start": "2026-11-18T14:32:00Z",
+    "orders": [
+      {
+        "order_id": "order_4587c81e8872c9038df89233dc03fbd65df92349e852bf2e8554c6586a4bfc2f",
+        "signal_id": "buy-signal",
+        "side": "buy",
+        "quantity": 1,
+        "status": "filled",
+        "reason": "crossover",
+        "decision_at": "2026-11-18T14:33:03Z",
+        "decision_cursor": 3,
+        "frontier": {
+          "sequence": 3,
+          "revision": 1,
+          "observation": {
+            "observation_id": "observation-3",
+            "source": "controlled",
+            "symbol": "AAPL",
+            "interval_seconds": 60,
+            "candle_start": "2026-11-18T14:32:00Z",
+            "source_time": "2026-11-18T14:33:00Z",
+            "received_at": "2026-11-18T14:33:03Z",
+            "open": "3",
+            "high": "3",
+            "low": "3",
+            "close": "3",
+            "volume": 10,
+            "complete": true,
+            "completion_basis": "provider_reported",
+            "completion_evidence_time": null
+          }
+        },
+        "input_revisions": [
+          {
+            "sequence": 1,
+            "revision": 1,
+            "observation": {
+              "observation_id": "observation-1",
+              "source": "controlled",
+              "symbol": "AAPL",
+              "interval_seconds": 60,
+              "candle_start": "2026-11-18T14:30:00Z",
+              "source_time": "2026-11-18T14:31:00Z",
+              "received_at": "2026-11-18T14:31:03Z",
+              "open": "3",
+              "high": "3",
+              "low": "3",
+              "close": "3",
+              "volume": 10,
+              "complete": true,
+              "completion_basis": "provider_reported",
+              "completion_evidence_time": null
+            }
+          },
+          {
+            "sequence": 2,
+            "revision": 1,
+            "observation": {
+              "observation_id": "observation-2",
+              "source": "controlled",
+              "symbol": "AAPL",
+              "interval_seconds": 60,
+              "candle_start": "2026-11-18T14:31:00Z",
+              "source_time": "2026-11-18T14:32:00Z",
+              "received_at": "2026-11-18T14:32:03Z",
+              "open": "2",
+              "high": "2",
+              "low": "2",
+              "close": "2",
+              "volume": 10,
+              "complete": true,
+              "completion_basis": "provider_reported",
+              "completion_evidence_time": null
+            }
+          },
+          {
+            "sequence": 3,
+            "revision": 1,
+            "observation": {
+              "observation_id": "observation-3",
+              "source": "controlled",
+              "symbol": "AAPL",
+              "interval_seconds": 60,
+              "candle_start": "2026-11-18T14:32:00Z",
+              "source_time": "2026-11-18T14:33:00Z",
+              "received_at": "2026-11-18T14:33:03Z",
+              "open": "3",
+              "high": "3",
+              "low": "3",
+              "close": "3",
+              "volume": 10,
+              "complete": true,
+              "completion_basis": "provider_reported",
+              "completion_evidence_time": null
+            }
+          }
+        ]
+      }
+    ],
+    "fills": [
+      {
+        "fill_id": "fill_699fca60960c29010b78a7d62a03ff2d0fb1be4e39022b0fbe309debdfcda717",
+        "order_id": "order_4587c81e8872c9038df89233dc03fbd65df92349e852bf2e8554c6586a4bfc2f",
+        "side": "buy",
+        "quantity": 1,
+        "at": "2026-11-18T14:35:03Z",
+        "evidence": {
+          "sequence": 4,
+          "revision": 1,
+          "observation": {
+            "observation_id": "observation-4",
+            "source": "controlled",
+            "symbol": "AAPL",
+            "interval_seconds": 60,
+            "candle_start": "2026-11-18T14:34:00Z",
+            "source_time": "2026-11-18T14:35:00Z",
+            "received_at": "2026-11-18T14:35:03Z",
+            "open": "100",
+            "high": "100",
+            "low": "100",
+            "close": "100",
+            "volume": 10,
+            "complete": true,
+            "completion_basis": "provider_reported",
+            "completion_evidence_time": null
+          }
+        },
+        "reference_open": "100",
+        "execution_price": "100",
+        "fee": "1",
+        "realized_change": "0"
+      }
+    ],
+    "mark": null,
+    "stopped": false
+  },
+  "after_mark": {
+    "balance": {
+      "cash": "9899",
+      "quantity": 1,
+      "cost_basis": "101",
+      "realized": "0"
+    },
+    "valuation": {
+      "equity": "10009",
+      "realized": "0",
+      "unrealized": "9",
+      "total_pnl": "9"
+    }
+  },
+  "after_sell": {
+    "balance": {
+      "cash": "10008",
+      "quantity": 0,
+      "cost_basis": "0",
+      "realized": "8"
+    },
+    "valuation": {
+      "equity": "10008",
+      "realized": "8",
+      "unrealized": "0",
+      "total_pnl": "8"
+    }
+  },
+  "event_count": 5,
+  "replay_equal": true,
+  "temporary_database_removed_on_exit": true
+}

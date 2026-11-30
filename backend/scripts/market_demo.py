@@ -37,11 +37,11 @@ def journal(store):
     return result
 
 
-def create_demo_app(path, *, poll_interval=2):
+def create_demo_app(path, *, poll_interval=2, chart_factory=None):
     state = {"mode": "available", "revised": False, "poll_requests": 0, "restart_count": 0,
              "replay_equal_after_reopen": None}
     start = datetime.now(timezone.utc).replace(second=0, microsecond=0)-timedelta(minutes=31)
-    baseline = synthetic_chart(start)
+    baseline = (chart_factory or synthetic_chart)(start)
     retired = []
 
     def controlled_http(request):

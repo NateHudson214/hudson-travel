@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-30T19:58:34.877684+00:00",
+  "remaining_browser_test_store_directories": [],
+  "new_vite_directories_remaining": [],
+  "pre_existing_vite_directory_preserved": true,
+  "test_ports": [
+    8878,
+    5299
+  ],
+  "listeners_remaining": 0,
+  "listener_check": "lsof -nP -iTCP:8878 -iTCP:5299 -sTCP:LISTEN returned no listeners",
+  "browser_assertions": "Every test closed its pages and asserted zero subscriptions / no poll owner; leaving Market also removed chart containers.",
+  "shutdown": "Application shutdown complete in browser test log; all test-owned stores removed. Three earlier Step 6 development directories were cleaned up."
+}

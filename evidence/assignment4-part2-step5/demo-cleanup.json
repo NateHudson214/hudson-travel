@@ -1,0 +1,13 @@
+{
+  "kind": "CONTROLLED LAUNCHER CLEANUP CHECK",
+  "ready": true,
+  "subscribers": 0,
+  "provider_poll_requests": 0,
+  "exit_code": 0,
+  "owned_temporary_directories_remaining": [],
+  "ports": [
+    8878,
+    5199
+  ],
+  "shutdown": "isolated child sessions, one graceful SIGINT per child; awaited exit"
+}
